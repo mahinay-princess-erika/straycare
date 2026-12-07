@@ -221,3 +221,9 @@ body { overflow-x:clip; }
  .helpers {grid-template-columns:1fr;}
  .helpers p {margin:6px 0;}
 }
+
+.barangay-map { margin:0; }
+.barangay-map svg { display:block; width:100%; border:1px solid var(--line); border-radius:14px; }
+.barangay-map figcaption { margin-top:.5rem; font-size:.875rem; }
+.barangay-map .selected circle { fill:#9c4122; stroke:#f3c79e; stroke-width:6; }
+.barangay-map .selected text { font-weight:700; }

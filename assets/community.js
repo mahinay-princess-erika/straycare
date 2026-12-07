@@ -12,9 +12,13 @@ const placeSelect = document.querySelector('#map-place');
 if (placeSelect) {
   const caption = document.querySelector('#map-note');
   placeSelect.addEventListener('change', () => {
+    const area = placeSelect.value === 'clinic' ? 'poblacion' : placeSelect.value;
+    document.querySelectorAll('[data-marker]').forEach(marker => {
+      marker.classList.toggle('selected', marker.dataset.marker === area);
+    });
     const place = placeSelect.selectedOptions[0].textContent;
     caption.textContent = placeSelect.value === 'clinic'
-      ? 'TAF Animal Clinic, National Highway, Poblacion Occidental, Consolacion. Contact the clinic before bringing an animal.'
+      ? 'TAF Animal Clinic is on National Highway in Poblacion Occidental. The map highlights its barangay.'
       : place + ', Consolacion. Include the nearest public landmark when reporting a sighting here.';
   });
 }
