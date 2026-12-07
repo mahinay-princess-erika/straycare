@@ -23,3 +23,13 @@ Serve this folder with python -m http.server 8000 and open http://localhost:8000
 ## Resource attribution
 
 Cat photographs and profile information: Paw Pantry Mission, Cebu adoption directory. Aspin photograph: “Askal (aspin) dog Masinloc, Zambales” by Ewen Roberts, via Wikimedia Commons, licensed under CC BY 2.0. Image resized and cropped. Community information draws on United Nations Sustainable Development Goals 3 and 11, PAWS animal welfare guidance, PhilAtlas barangay information and the World Health Organization rabies fact sheet.
+
+## Functional checks
+
+| Check | Expected result | Observed result |
+| --- | --- | --- |
+| Save and share a sighting with an observed condition | The condition appears on the board and in the recipient’s shared note | Passed in a JavaScript simulation with separate sender and recipient storage |
+| Open a link created before the condition field existed | The report opens and marks the condition as not recorded | Passed in the same simulation |
+| Toggle mobile navigation twice | The menu opens, closes and updates its expanded state | Passed in a JavaScript event test. Physical phone layout remains unverified |
+| Choose TAF Animal Clinic on the homepage | The larger-map link points to the clinic search | Passed in the published website’s desktop browser interface |
+| Open a pet profile | StrayCare’s phone number and email appear | Passed in the published website’s desktop browser interface |
