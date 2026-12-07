@@ -8,18 +8,34 @@ if (menu) {
   });
 }
 
+function mapSearch(query) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+}
+const places = {
+  poblacion: ['Poblacion Occidental', 10.3767, 123.9565],
+  lamac: ['Lamac', 10.3876, 123.9677],
+  tayud: ['Tayud', 10.3625, 123.9824]
+};
 const placeSelect = document.querySelector('#map-place');
 if (placeSelect) {
-  const caption = document.querySelector('#map-note');
   placeSelect.addEventListener('change', () => {
-    const area = placeSelect.value === 'clinic' ? 'poblacion' : placeSelect.value;
-    document.querySelectorAll('[data-marker]').forEach(marker => {
-      marker.classList.toggle('selected', marker.dataset.marker === area);
-    });
-    const place = placeSelect.selectedOptions[0].textContent;
-    caption.textContent = placeSelect.value === 'clinic'
-      ? 'TAF Animal Clinic is on National Highway in Poblacion Occidental. The map highlights its barangay.'
-      : place + ', Consolacion. Include the nearest public landmark when reporting a sighting here.';
+    const frame = document.querySelector('#local-frame');
+    const link = document.querySelector('#map-out');
+    const caption = document.querySelector('#map-note');
+    if (placeSelect.value === 'clinic') {
+      const address = 'TAF Animal Clinic, National Highway, Poblacion Occidental, Consolacion, Cebu';
+      frame.src = 'https://maps.google.com/maps?output=embed&q=' + encodeURIComponent(address);
+      frame.title = 'Map search for TAF Animal Clinic, Consolacion';
+      caption.textContent = 'TAF Animal Clinic, National Highway, Poblacion Occidental. Contact the clinic before bringing an animal.';
+      link.href = mapSearch(address);
+      return;
+    }
+    const [name, lat, lon] = places[placeSelect.value];
+    const bounds = [lon - 0.009, lat - 0.006, lon + 0.009, lat + 0.006].join(',');
+    frame.src = 'https://www.openstreetmap.org/export/embed.html?' + new URLSearchParams({bbox:bounds, layer:'mapnik', marker:[lat,lon].join(',')});
+    frame.title = 'Map of ' + name + ', Consolacion';
+    caption.textContent = name + ' barangay center. Include a public landmark to narrow down a sighting.';
+    link.href = 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=16/' + lat + '/' + lon;
   });
 }
 
