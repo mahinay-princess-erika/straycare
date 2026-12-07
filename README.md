@@ -10,7 +10,7 @@ A barangay animal noticeboard for Consolacion, Cebu. The site uses HTML5, extern
 - PawAdopt: profiles from Cebu’s Paw Pantry Mission, search and saved profiles.
 - PawFinder: write, search, copy and resolve a lost or found notice.
 - PawLearn: situation-based guidance and an interactive knowledge check.
-- About: audience, community need, SDG 11 and SDG 3, sources and image credits.
+- About: audience, community need, SDG 11 and SDG 3.
 
 ## Storage
 
@@ -19,3 +19,7 @@ Reports, photos, saved profiles and lost/found notices stay in browser storage. 
 ## Preview
 
 Serve this folder with python -m http.server 8000 and open http://localhost:8000. The old guide.html address remains available.
+
+## Resource attribution
+
+Cat photographs and profile information: Paw Pantry Mission, Cebu adoption directory. Aspin photograph: “Askal (aspin) dog Masinloc, Zambales” by Ewen Roberts, via Wikimedia Commons, licensed under CC BY 2.0. Image resized and cropped. Community information draws on United Nations Sustainable Development Goals 3 and 11, PAWS animal welfare guidance, PhilAtlas barangay information and the World Health Organization rabies fact sheet.

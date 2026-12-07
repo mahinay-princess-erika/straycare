@@ -20,7 +20,7 @@ if (placeSelect) {
 }
 
 const profiles = [
-  ['Toppoki','Male','Toppoki returned to Paw Pantry Mission with Aries after their adopter died. Ask the rescue how he is doing in foster care.'],
+  ['Toppoki','Male','Toppoki returned to foster care with Aries after their adopter died. Ask the rescue how he is doing in foster care.'],
   ['Biscuit','Female','Rescued on the eve of Sinulog, Biscuit recovered from a pelvic injury. Her foster describes her as playful and curious around other cats.'],
   ['Arya','Female','The rescue lists Arya as spayed and vaccinated. Ask the foster about her routine and the home that would suit her.'],
   ['Daniel','Male','Daniel is listed as neutered and vaccinated. Contact the rescue to arrange an introduction.']
@@ -74,7 +74,7 @@ if (petList) {
       const photo = element('img','');
       photo.alt = name + ' in foster care';
       photo.src = 'assets/' + name.toLowerCase() + '.webp';
-      card.append(photo,element('h2',name),element('p',sex + ' cat · Paw Pantry Mission'),buttons);
+      card.append(photo,element('h2',name),element('p',sex + ' cat'),buttons);
       petList.append(card);
     }
     status.textContent = (petList.children.length ? petList.children.length + ' profiles' : 'No matching profiles.') + storageWarning;
