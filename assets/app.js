@@ -15,6 +15,7 @@ function validNote(note) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(note.date) || note.date > calendarDate()) return false;
   const parsed = new Date(note.date + 'T12:00:00Z');
   if (isNaN(parsed) || parsed.toISOString().slice(0, 10) !== note.date) return false;
+  if (note.condition !== undefined && !['Roaming', 'Appears injured', 'Unsure'].includes(note.condition)) return false;
   const limits = {area: [1,70], place: [1,100], detail: [10,500]};
   return Object.entries(limits).every(([key, [min,max]]) =>
     typeof note[key] === 'string' && note[key].trim().length >= min && note[key].length <= max
@@ -55,8 +56,8 @@ function element(tag, text) {
 }
 function shareNote(note, container, button) {
   const url = new URL('board.html', location.href);
-  const {animal,area,place,date,detail,ref} = note;
-  url.hash = new URLSearchParams({note: JSON.stringify({animal,area,place,date,detail,ref})}).toString();
+  const {animal,area,place,date,detail,ref,condition} = note;
+  url.hash = new URLSearchParams({note: JSON.stringify({animal,area,place,date,detail,ref,condition})}).toString();
   let input = container.querySelector('input');
   if (!input) {
     input = element('input', '');
@@ -80,7 +81,7 @@ function renderNote(note, source, open = false) {
   const title = element('summary', note.animal + ' near ' + note.place);
   const date = new Date(note.date + 'T12:00:00').toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
   title.append(element('small', [note.area, date, source].join(' · ')));
-  card.append(title, element('p', note.detail));
+  card.append(title, element('p', 'Animal condition: ' + (note.condition || 'Not recorded')), element('p', note.detail));
   if (typeof note.ref === 'string' && /^SC-[0-9A-F]{8}$/.test(note.ref)) card.append(element('p',note.ref));
   if (source === 'Your report' && typeof note.photo === 'string' && note.photo.startsWith('data:image/jpeg;base64,')) {
     const image = document.createElement('img');

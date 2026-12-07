@@ -25,6 +25,9 @@
 <option>Dog</option>
 <option>Cat</option></select></label><label>Date seen<input type="date" name="date" required></label>
 </div>
+<label>Animal condition<select name="condition" required>
+<option value="">Choose what you observed</option><option>Roaming</option><option>Appears injured</option><option>Unsure</option>
+</select></label>
 <label>Barangay<input name="area" list="barangays" placeholder="e.g. Poblacion Occidental" maxlength="70" required></label><label>Public landmark<input name="place" placeholder="e.g. Beside the public market entrance" maxlength="100" required></label><label>Description<textarea name="detail" rows="4" placeholder="Include coat color, markings, and what the animal was doing." maxlength="500" minlength="10" required></textarea></label><label>Photo (optional, stays on this device)<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="photo-preview" alt="Selected sighting photo" hidden><button class="btn">Save sighting</button><p role="alert" id="error"></p>
 <datalist id="barangays"><option value="Lamac"><option value="Tayud"><option value="Poblacion Occidental"></datalist></form>
 <aside><a href="index.html#map">Check the neighborhood map</a>
