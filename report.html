@@ -28,11 +28,19 @@
 <label>Animal condition<select name="condition" required>
 <option value="">Choose what you observed</option><option>Roaming</option><option>Appears injured</option><option>Unsure</option>
 </select></label>
-<label>Barangay<input name="area" list="barangays" placeholder="e.g. Poblacion Occidental" maxlength="70" required></label><label>Public landmark<input name="place" placeholder="e.g. Beside the public market entrance" maxlength="100" required></label><label>Description<textarea name="detail" rows="4" placeholder="Include coat color, markings, and what the animal was doing." maxlength="500" minlength="10" required></textarea></label><label>Photo (optional, stays on this device)<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="photo-preview" alt="Selected sighting photo" hidden><button class="btn">Save sighting</button><p role="alert" id="error"></p>
+<label>Barangay<input name="area" list="barangays" placeholder="e.g. Poblacion Occidental" maxlength="70" required></label><label>Public landmark<input name="place" placeholder="e.g. Beside the public market entrance" maxlength="100" required></label><label>Description<textarea name="detail" rows="4" placeholder="Include coat color, markings, and what the animal was doing." maxlength="500" minlength="10" required></textarea></label><label>Photo (optional, stays on this device)<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="photo-preview" alt="Selected sighting photo" hidden>
+<fieldset><legend>Your contact details (optional)</legend>
+<label>Full name<input name="fullName" autocomplete="name" maxlength="100"></label>
+<label>Phone number<input type="tel" name="phone" autocomplete="tel" maxlength="32" placeholder="09XX XXX XXXX"></label>
+<label>Email address<input type="email" name="email" autocomplete="email" maxlength="254"></label>
+<label class="contact-choice"><input type="checkbox" name="shareContact" value="yes"> Include my contact details in the sighting link</label>
+<p>Anyone with that link can see the details you include and contact you. Leave the box unchecked to keep them on this device.</p>
+</fieldset>
+<button class="btn">Save sighting</button><p role="alert" id="error"></p>
 <datalist id="barangays"><option value="Lamac"><option value="Tayud"><option value="Poblacion Occidental"></datalist></form>
 <aside><a href="index.html#map">Check the neighborhood map</a>
 <h2>Keep it public.</h2>
-<p>Use a landmark neighbors can recognize. Leave out home addresses, names, and phone numbers.</p>
+<p>Use a landmark neighbors can recognize. Keep home addresses and personal contact details out of the sighting description.</p>
 <p>Saving a sighting does not alert a rescue team. For urgent help, contact your barangay directly.</p>
 <a href="resources.html">Read the care guide</a></aside>
 </div></main><footer><div class="wrap foot">

@@ -222,3 +222,6 @@ body { overflow-x:clip; }
  .helpers p {margin:6px 0;}
 }
 
+
+#report .contact-choice { display:flex; align-items:baseline; gap:.5rem; }
+#report .contact-choice input { width:auto; }

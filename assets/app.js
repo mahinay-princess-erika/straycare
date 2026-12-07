@@ -10,12 +10,18 @@ function calendarDate() {
   const now = new Date();
   return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
+function validContact(note) {
+  return (note.fullName === undefined || (typeof note.fullName === 'string' && note.fullName.length <= 100))
+    && (note.phone === undefined || (typeof note.phone === 'string' && (!note.phone || (/^[+0-9 ().-]{1,32}$/.test(note.phone) && /^\d{5,15}$/.test(note.phone.replace(/\D/g, ''))))))
+    && (note.email === undefined || (typeof note.email === 'string' && (!note.email || (note.email.length <= 254 && /^[^\s@]+@[^\s@]+$/.test(note.email)))));
+}
 function validNote(note) {
   if (!note || !['Dog', 'Cat'].includes(note.animal)) return false;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(note.date) || note.date > calendarDate()) return false;
   const parsed = new Date(note.date + 'T12:00:00Z');
   if (isNaN(parsed) || parsed.toISOString().slice(0, 10) !== note.date) return false;
   if (note.condition !== undefined && !['Roaming', 'Appears injured', 'Unsure'].includes(note.condition)) return false;
+  if (!validContact(note)) return false;
   const limits = {area: [1,70], place: [1,100], detail: [10,500]};
   return Object.entries(limits).every(([key, [min,max]]) =>
     typeof note[key] === 'string' && note[key].trim().length >= min && note[key].length <= max
@@ -34,6 +40,10 @@ if (form) {
     event.preventDefault();
     const note = Object.fromEntries(new FormData(form));
     for (const key of Object.keys(note)) note[key] = note[key].trim();
+    if (!validContact(note)) {
+      document.querySelector('#error').textContent = 'Check your phone number or email, or leave the field empty.';
+      return;
+    }
     if (!validNote(note)) {
       document.querySelector('#error').textContent = 'Enter a barangay, a landmark, and at least 10 characters describing the animal.';
       return;
@@ -57,7 +67,14 @@ function element(tag, text) {
 function shareNote(note, container, button) {
   const url = new URL('board.html', location.href);
   const {animal,area,place,date,detail,ref,condition} = note;
-  url.hash = new URLSearchParams({note: JSON.stringify({animal,area,place,date,detail,ref,condition})}).toString();
+  const shared = {animal,area,place,date,detail,ref,condition};
+  if (note.shareContact === 'yes') {
+    shared.shareContact = 'yes';
+    for (const key of ['fullName','phone','email']) {
+      if (note[key]) shared[key] = note[key];
+    }
+  }
+  url.hash = new URLSearchParams({note: JSON.stringify(shared)}).toString();
   let input = container.querySelector('input');
   if (!input) {
     input = element('input', '');
@@ -82,6 +99,18 @@ function renderNote(note, source, open = false) {
   const date = new Date(note.date + 'T12:00:00').toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
   title.append(element('small', [note.area, date, source].join(' · ')));
   card.append(title, element('p', 'Animal condition: ' + (note.condition || 'Not recorded')), element('p', note.detail));
+  if ((source === 'Your report' || note.shareContact === 'yes') && (note.fullName || note.phone || note.email)) {
+    card.append(element('h3', 'Reporter contact'));
+    if (note.fullName) card.append(element('p', note.fullName));
+    for (const [value, prefix] of [[note.phone, 'tel:'], [note.email, 'mailto:']]) {
+      if (!value) continue;
+      const link = element('a', value);
+      link.href = prefix + (prefix === 'tel:' ? value.replace(/[^+0-9]/g, '') : encodeURIComponent(value).replace('%40', '@'));
+      const line = element('p', '');
+      line.append(link);
+      card.append(line);
+    }
+  }
   if (typeof note.ref === 'string' && /^SC-[0-9A-F]{8}$/.test(note.ref)) card.append(element('p',note.ref));
   if (source === 'Your report' && typeof note.photo === 'string' && note.photo.startsWith('data:image/jpeg;base64,')) {
     const image = document.createElement('img');
