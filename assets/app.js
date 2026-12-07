@@ -88,10 +88,6 @@ function renderNote(note, source, open = false) {
     image.src = note.photo;
     card.append(image);
   }
-  const locate = element('a','Look up landmark on map');
-  locate.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([note.place,note.area,'Consolacion, Cebu'].join(', '));
-  locate.className = 'btn outline';
-  card.append(locate);
   if (source === 'Your report') {
     const remove = element('button','Delete report');
     remove.className = 'btn outline';
