@@ -225,3 +225,11 @@ body { overflow-x:clip; }
 
 .contact-choice { display:flex; align-items:baseline; gap:.5rem; }
 .contact-choice input { width:auto; }
+
+.service-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); gap:12px; padding:18px 0; }
+.service-links a { display:grid; align-content:start; gap:6px; height:100%; padding:16px; border:1px solid var(--line); border-radius:12px; color:var(--ink); text-decoration:none; white-space:normal; }
+.service-links a:hover,.service-links a:focus-visible { border-color:currentColor; }
+.service-links strong { text-decoration:underline; }
+.service-links span { font-weight:normal; }
+.community-goals { border-top:1px solid var(--line); padding:24px 0 32px; }
+.community-goals p { max-width:75ch; }
