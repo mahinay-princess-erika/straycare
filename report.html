@@ -7,34 +7,33 @@
 <title>Report a sighting | StrayCare Cebu</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/app.js" defer></script>
+<script src="assets/community.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a><header><div class="wrap mast">
-<a class="brand" href="index.html"><span class="mark" aria-hidden="true">sc</span>StrayCare<span class="branddot">.</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="board.html">Sighting board</a><a href="guide.html">Care guide</a><a href="about.html">About</a></nav><a class="btn small" href="report.html" aria-current="page">Report a sighting <span aria-hidden="true">↗</span></a>
-</div></header>
+<a class="skip" href="#main">Skip to content</a><header><div class="wrap mast"><a class="brand" href="index.html"><span class="paw" aria-hidden="true"><i></i><i></i><i></i><i></i></span>StrayCare</a><button type="button" id="menu" aria-controls="navigation" aria-expanded="false">Menu</button><nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="report.html" aria-current="page">Report a stray</a><a href="board.html">Sightings</a><a href="adopt.html">Adopt</a><a href="lost-found.html">Lost &amp; found</a><a href="resources.html">PawLearn</a><a href="about.html">About</a></nav><a class="help-link" href="index.html#help">How to help</a></div></header>
 <main id="main" class="wrap"><div class="intro">
-<p class="over">Community field notes</p>
+<p class="over">PawReport</p>
 <h1>Report a sighting</h1>
 <p class="lede">Write down what you saw while the details are fresh. Your report stays in this browser until you choose to share it.</p>
 </div>
 <div class="columns">
 <form id="report">
 <h2>Sighting details</h2>
-<p>All fields are required.</p>
+<p>Include the barangay, a public landmark, and a detail someone else could recognize.</p>
 <div class="pair">
 <label>Animal<select name="animal" required><option value="">Choose an animal</option>
 <option>Dog</option>
 <option>Cat</option></select></label><label>Date seen<input type="date" name="date" required></label>
 </div>
-<label>Barangay<input name="area" placeholder="e.g. Poblacion Occidental" maxlength="70" required></label><label>Public landmark<input name="place" placeholder="e.g. Beside the public market entrance" maxlength="100" required></label><label>Description<textarea name="detail" rows="4" placeholder="Include coat color, markings, and what the animal was doing." maxlength="500" minlength="10" required></textarea></label><button class="btn">Save sighting <span aria-hidden="true">↗</span></button><p role="alert" id="error"></p>
-</form>
-<aside><p class="over">Field reminder</p>
+<label>Barangay<input name="area" list="barangays" placeholder="e.g. Poblacion Occidental" maxlength="70" required></label><label>Public landmark<input name="place" placeholder="e.g. Beside the public market entrance" maxlength="100" required></label><label>Description<textarea name="detail" rows="4" placeholder="Include coat color, markings, and what the animal was doing." maxlength="500" minlength="10" required></textarea></label><label>Photo (optional, stays on this device)<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="photo-preview" alt="Selected sighting photo" hidden><button class="btn">Save sighting</button><p role="alert" id="error"></p>
+<datalist id="barangays"><option value="Lamac"><option value="Tayud"><option value="Poblacion Occidental"></datalist></form>
+<aside><a href="index.html#map">Check the neighborhood map</a>
 <h2>Keep it public.</h2>
 <p>Use a landmark neighbors can recognize. Leave out home addresses, names, and phone numbers.</p>
 <p>Saving a sighting does not alert a rescue team. For urgent help, contact your barangay directly.</p>
-<a href="guide.html">Read the care guide →</a></aside>
+<a href="resources.html">Read the care guide</a></aside>
 </div></main><footer><div class="wrap foot">
-<a class="brand" href="index.html">StrayCare<span class="branddot">.</span></a><span>Consolacion, Cebu · Community animal care</span><a href="about.html#credits">Sources &amp; credits</a>
+<a class="brand" href="index.html">StrayCare<span class="branddot">.</span></a><span>Consolacion, Cebu · Community animal care</span><a href="#main">Back to top</a><a href="about.html#credits">Sources &amp; credits</a>
 </div></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 const storageKey = 'straycare.sightings.v1';
 const examples = [
   {animal: 'Dog', area: 'Poblacion Occidental', place: 'Public market entrance', date: '2026-12-05', detail: 'Tan dog with one white forepaw resting beside the covered walkway.'},
-  {animal: 'Cat', area: 'Lamacsan', place: 'School gate', date: '2026-12-04', detail: 'Black and white cat sitting on the low wall across from the school.'},
+  {animal: 'Cat', area: 'Lamac', place: 'School gate', date: '2026-12-04', detail: 'Black and white cat sitting on the low wall across from the school.'},
   {animal: 'Dog', area: 'Tayud', place: 'Barangay hall', date: '2026-12-03', detail: 'Small brown dog with a curled tail walking along the roadside.'}
 ];
 function calendarDate() {
@@ -37,6 +37,9 @@ if (form) {
       document.querySelector('#error').textContent = 'Enter a barangay, a landmark, and at least 10 characters describing the animal.';
       return;
     }
+    note.ref = 'SC-' + crypto.randomUUID().slice(0,8).toUpperCase();
+    const preview = document.querySelector('#photo-preview');
+    if (preview && !preview.hidden) note.photo = preview.src;
     try {
       localStorage.setItem(storageKey, JSON.stringify([note, ...readNotes()]));
       location.assign('board.html?saved=1');
@@ -52,7 +55,8 @@ function element(tag, text) {
 }
 function shareNote(note, container, button) {
   const url = new URL('board.html', location.href);
-  url.hash = new URLSearchParams({note: JSON.stringify(note)}).toString();
+  const {animal,area,place,date,detail,ref} = note;
+  url.hash = new URLSearchParams({note: JSON.stringify({animal,area,place,date,detail,ref})}).toString();
   let input = container.querySelector('input');
   if (!input) {
     input = element('input', '');
@@ -77,6 +81,32 @@ function renderNote(note, source, open = false) {
   const date = new Date(note.date + 'T12:00:00').toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
   title.append(element('small', [note.area, date, source].join(' · ')));
   card.append(title, element('p', note.detail));
+  if (typeof note.ref === 'string' && /^SC-[0-9A-F]{8}$/.test(note.ref)) card.append(element('p',note.ref));
+  if (source === 'Your report' && typeof note.photo === 'string' && note.photo.startsWith('data:image/jpeg;base64,')) {
+    const image = document.createElement('img');
+    image.alt = 'Photo saved with this sighting';
+    image.src = note.photo;
+    card.append(image);
+  }
+  const locate = element('a','Look up landmark on map');
+  locate.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([note.place,note.area,'Consolacion, Cebu'].join(', '));
+  locate.className = 'btn outline';
+  card.append(locate);
+  if (source === 'Your report') {
+    const remove = element('button','Delete report');
+    remove.className = 'btn outline';
+    remove.addEventListener('click', () => {
+      if (!window.confirm('Delete this sighting from this browser?')) return;
+      try {
+        const records = readNotes();
+        const index = records.findIndex(record => note.ref ? record.ref === note.ref : JSON.stringify(record) === JSON.stringify(note));
+        if (index >= 0) records.splice(index,1);
+        localStorage.setItem(storageKey,JSON.stringify(records));
+        location.replace('board.html');
+      } catch { card.append(element('p','Could not delete this report.')); }
+    });
+    card.append(remove);
+  }
   if (source !== 'Example') {
     const button = element('button', 'Copy sighting link');
     button.className = 'btn outline';
