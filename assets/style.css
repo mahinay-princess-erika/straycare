@@ -223,5 +223,5 @@ body { overflow-x:clip; }
 }
 
 
-#report .contact-choice { display:flex; align-items:baseline; gap:.5rem; }
-#report .contact-choice input { width:auto; }
+.contact-choice { display:flex; align-items:baseline; gap:.5rem; }
+.contact-choice input { width:auto; }

@@ -104,6 +104,12 @@ if (petList) {
   showPets();
 }
 
+function noticeText(item, state) {
+  const summary = [state, item.pet, item.place, item.date].join(' · ');
+  const contact = [item.fullName, item.phone, item.email].filter(Boolean).join(' · ');
+  return item.shareContact === 'yes' && contact ? summary + '\nContact: ' + contact : summary;
+}
+
 const finder = document.querySelector('#finder-form');
 if (finder) {
   const key = 'straycare.finder.v1';
@@ -123,8 +129,17 @@ if (finder) {
       if (!(item.pet + ' ' + item.place).toLowerCase().includes(query.value.trim().toLowerCase())) continue;
       const card = element('article','');
       card.className = 'notice';
-      const message = state + ' · ' + item.pet + ' · ' + item.place + ' · ' + item.date;
+      const message = noticeText(item, state);
       card.append(element('small',state + ' · ' + item.date),element('h3',item.pet),element('p',item.place));
+      if (item.fullName) card.append(element('p', item.fullName));
+      for (const [value, prefix] of [[item.phone, 'tel:'], [item.email, 'mailto:']]) {
+        if (!value) continue;
+        const line = element('p', '');
+        const link = element('a', value);
+        link.href = prefix + (prefix === 'tel:' ? value.replace(/[^+0-9]/g, '') : encodeURIComponent(value).replace('%40', '@'));
+        line.append(link);
+        card.append(line);
+      }
       card.append(action('Copy notice',async () => {
         try { await navigator.clipboard.writeText(message); status.textContent='Notice copied.'; }
         catch { const box = element('textarea',''); box.value=message; box.readOnly=true; box.setAttribute('aria-label','Notice to copy'); card.append(box); box.select(); }
@@ -144,7 +159,11 @@ if (finder) {
   finder.addEventListener('submit',event => {
     event.preventDefault();
     const item = Object.fromEntries(new FormData(finder));
-    item.pet = item.pet.trim(); item.place = item.place.trim();
+    for (const key of Object.keys(item)) item[key] = item[key].trim();
+    if (!validContact(item)) {
+      status.textContent = 'Check your phone number or email, or leave the field empty.';
+      return;
+    }
     if (!item.pet || !item.place) { status.textContent='Add a description and a public landmark.'; return; }
     try {
       item.id=crypto.randomUUID();
